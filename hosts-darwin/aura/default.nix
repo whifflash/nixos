@@ -7,6 +7,7 @@
 
   # Host-specific overrides go here
   environment.systemPackages = with pkgs; [
+    antigravity
     # add per-host tools if you like
   ];
 
