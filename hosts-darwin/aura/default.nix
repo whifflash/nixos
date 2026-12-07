@@ -1,15 +1,11 @@
-{ pkgs, ... }:
-{
+_: {
   # Set a hostname for this Mac
   networking.hostName = "aura";
 
   system.defaults.smb.NetBIOSName = "aura";
 
-  # Host-specific overrides go here
-  environment.systemPackages = with pkgs; [
-    antigravity
-    # add per-host tools if you like
-  ];
+  # Keep the signed app bundle intact so its updater and local services work.
+  homebrew.casks = [ "antigravity-ide" ];
 
   system.defaults.dock.tilesize = 48;
 

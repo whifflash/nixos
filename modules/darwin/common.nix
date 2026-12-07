@@ -68,12 +68,7 @@
   };
   # Target Apple Silicon
   nixpkgs.hostPlatform = "aarch64-darwin";
-  nixpkgs.config.allowUnfreePredicate =
-    pkg:
-    builtins.elem (lib.getName pkg) [
-      "antigravity"
-      "claude-code"
-    ];
+  nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "claude-code";
 
   # Useful tools
   environment.systemPackages = with pkgs; [
